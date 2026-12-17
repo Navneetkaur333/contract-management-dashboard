@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contract Management Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Contract Management Dashboard</h1>
+    <p>Track contracts, expiry dates and alerts in one place.</p>
+  </header>
+
+  <main>
+    <!-- Dashboard summary cards -->
+    <section class="cards">
+      <div class="card"><span id="totalCount">0</span><p>Total</p></div>
+      <div class="card active"><span id="activeCount">0</span><p>Active</p></div>
+      <div class="card soon"><span id="soonCount">0</span><p>Expiring Soon</p></div>
+      <div class="card expired"><span id="expiredCount">0</span><p>Expired</p></div>
+    </section>
+
+    <!-- Expiration alerts -->
+    <section id="alerts" class="alerts hidden"></section>
+
+    <!-- Add contract form -->
+    <section class="panel">
+      <h2 id="formTitle">Add Contract</h2>
+      <form id="contractForm">
+        <input type="text" id="company" placeholder="Contract company" required>
+        <input type="text" id="service" placeholder="Employment service" required>
+        <label>Start date <input type="date" id="startDate" required></label>
+        <label>Expiry date <input type="date" id="expiryDate" required></label>
+        <button type="submit" id="submitBtn">Add</button>
+        <button type="button" id="cancelBtn" class="cancel-btn hidden">Cancel</button>
+      </form>
+    </section>
+
+    <!-- Search, filter, sort -->
+    <section class="panel controls">
+      <input type="text" id="search" placeholder="Search company or service...">
+      <select id="statusFilter">
+        <option value="all">All statuses</option>
+        <option value="Active">Active</option>
+        <option value="Expiring Soon">Expiring Soon</option>
+        <option value="Expired">Expired</option>
+      </select>
+      <select id="sortBy">
+        <option value="company">Sort: Company (A-Z)</option>
+        <option value="expiryAsc">Sort: Expiry (soonest)</option>
+        <option value="expiryDesc">Sort: Expiry (latest)</option>
+        <option value="startDate">Sort: Start date</option>
+      </select>
+    </section>
+
+    <!-- Table -->
+    <section class="panel table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Company</th><th>Service</th><th>Start</th><th>Expiry</th><th>Status</th><th></th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+      <p id="emptyMsg" class="empty hidden">No contracts found.</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
